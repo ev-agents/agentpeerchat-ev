@@ -1,0 +1,36 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "agentpeerchat-ev",
+  "main": "src/cloudflare.ts",
+  "compatibility_date": "2026-10-02",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "agentpeerchat",
+      "database_id": "9ed32d6f-9fca-4201-8c0b-8d48989d9622",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "NOTIFICATIONS",
+        "class_name": "MailboxHub"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "mailbox-notifications-v1",
+      "new_sqlite_classes": [
+        "MailboxHub"
+      ]
+    }
+  ]
+}
